@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Developer Portfolio | Cloud Computing &amp; DevOps</title>
+<meta name="description" content="Portfolio of a BE Computer Science and Engineering student interested in cloud computing, software development and DevOps.">
+<meta name="theme-color" content="#080b12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235eead4'/%3E%3Cpath d='M9 11l6 5-6 5M17 22h7' stroke='%23080b12' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<style>
+/* ========== THEME ========== */
+:root{
+  --bg:#080b12; --bg2:#0c111b; --card:#111826; --line:#1f2a3d;
+  --text:#eef3fb; --muted:#9aa8bf; --accent:#5eead4; --accent2:#8ea2ff; --warm:#fbbf77;
+  --on-accent:#05110f; --shadow:0 24px 60px -24px rgba(0,0,0,.7);
+  --sans:"Inter","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --mono:ui-monospace,"Cascadia Code","SF Mono",Consolas,monospace;
+}
+[data-theme="light"]{
+  --bg:#f7f8fb; --bg2:#eef1f7; --card:#ffffff; --line:#dce2ed;
+  --text:#101725; --muted:#525f76; --accent:#0f766e; --accent2:#4353c9; --warm:#9a5b0b;
+  --on-accent:#ffffff; --shadow:0 24px 50px -28px rgba(20,35,70,.28);
+}
+/* ========== BASE ========== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+h1,h2,h3,h4{line-height:1.15;letter-spacing:-.025em}
+p,li,h3,a,span{overflow-wrap:anywhere}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1140px,100% - 40px);margin-inline:auto}
+section{padding:104px 0;position:relative}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.kicker{font-family:var(--mono);font-size:.82rem;color:var(--accent);margin-bottom:12px}
+h2{font-size:clamp(1.9rem,4.4vw,2.9rem);margin-bottom:16px}
+.sub{color:var(--muted);max-width:620px;margin-bottom:48px}
+.ph{color:var(--warm)} /* highlights text you still need to replace */
+.skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--accent);color:var(--on-accent);padding:8px 16px;border-radius:8px}
+.skip:focus{left:8px}
+/* ========== NAVIGATION ========== */
+header{position:fixed;inset:0 0 auto;z-index:50;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-family:var(--mono)}
+.logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--on-accent)}
+.links{display:flex;gap:4px}
+.links a{font-size:.88rem;color:var(--muted);padding:8px 11px;border-radius:8px;transition:.2s}
+.links a:hover{color:var(--text)}
+.links a.active{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.tools{display:flex;gap:8px}
+.icon-btn{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);cursor:pointer;transition:.25s}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+#menuBtn{display:none}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+/* ========== BUTTONS ========== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 22px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:600 .93rem var(--sans);cursor:pointer;transition:.25s}
+.btn:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:var(--shadow)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+/* ========== HERO ========== */
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:132px 0 80px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.45;-webkit-mask-image:radial-gradient(ellipse at 60% 30%,#000,transparent 70%);mask-image:radial-gradient(ellipse at 60% 30%,#000,transparent 70%)}
+.hero::after{content:"";position:absolute;width:640px;height:640px;right:-200px;top:-160px;background:radial-gradient(circle,color-mix(in srgb,var(--accent2) 22%,transparent),transparent 65%);pointer-events:none}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:64px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;padding:7px 15px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-size:.82rem;color:var(--muted);margin-bottom:26px}
+.status i{width:8px;height:8px;flex:none;border-radius:50%;background:var(--accent);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 70%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+.name{font-size:1.15rem;font-weight:600;margin-bottom:8px}
+h1{font-size:clamp(2.4rem,6.4vw,4.6rem);margin-bottom:22px;letter-spacing:-.045em}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-family:var(--mono);color:var(--accent);margin-bottom:14px;font-size:.95rem}
+.lead{color:var(--muted);font-size:1.08rem;max-width:570px;margin-bottom:32px}
+.socials{margin-top:28px}
+/* Photo frame */
+.photo-wrap{justify-self:center;width:min(360px,100%);position:relative}
+.photo{position:relative;aspect-ratio:4/5;border-radius:28px;padding:2px;background:linear-gradient(150deg,var(--accent),var(--line) 45%,var(--accent2));box-shadow:var(--shadow)}
+.photo-in{height:100%;border-radius:26px;overflow:hidden;background:var(--card);display:grid;place-items:center;position:relative}
+.photo-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.avatar{text-align:center;color:var(--muted);font-size:.9rem;padding:20px}
+.avatar svg{width:130px;height:130px;margin:0 auto 14px;display:block;color:var(--accent)}
+.float{position:absolute;display:flex;align-items:center;gap:9px;padding:11px 15px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);font:600 .8rem var(--mono);animation:float 6s ease-in-out infinite}
+.float svg{color:var(--accent)}
+.f1{left:-22px;top:38px}.f2{right:-18px;bottom:52px;animation-delay:-3s}
+@keyframes float{50%{transform:translateY(-10px)}}
+/* ========== CARDS & GRIDS ========== */
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;transition:border-color .3s,transform .3s,box-shadow .3s}
+.card:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));transform:translateY(-5px);box-shadow:var(--shadow)}
+.card h3{font-size:1.18rem;margin-bottom:8px}
+.card p,.card li{color:var(--muted);font-size:.94rem}
+.grid2,.grid3{display:grid;gap:22px}
+.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ico{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);margin-bottom:18px}
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:52px;align-items:start}
+.about p{color:var(--muted);margin-bottom:18px;font-size:1.04rem}
+.interest{display:flex;gap:16px;padding:20px;margin-bottom:14px}
+.interest .ico{margin:0}
+.interest h3{font-size:1rem;margin-bottom:2px}
+.edu{display:flex;gap:22px;align-items:flex-start}
+.edu .ico{margin:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:22px}
+.facts div{border-left:2px solid var(--accent);padding-left:14px}
+.facts small{display:block;color:var(--muted);font-family:var(--mono)}
+.badge{display:inline-block;font:600 .72rem var(--mono);padding:4px 11px;border-radius:99px;color:var(--warm);border:1px solid color-mix(in srgb,var(--warm) 45%,transparent);background:color-mix(in srgb,var(--warm) 10%,transparent)}
+.xp-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:22px}
+.checks li{position:relative;padding-left:24px;margin-bottom:8px}
+.checks li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:6px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags li{font:500 .78rem var(--mono);padding:5px 11px;border-radius:8px;background:var(--bg2);border:1px solid var(--line);color:var(--text);transition:.2s}
+.alt .tags li{background:var(--bg)}
+.tags li:hover{border-color:var(--accent);color:var(--accent)}
+/* ========== PROJECTS ========== */
+.project{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.cover{height:150px;display:grid;place-items:center;border-bottom:1px solid var(--line);color:var(--accent);background:radial-gradient(circle at 20% 20%,color-mix(in srgb,var(--accent) 24%,transparent),transparent 60%),radial-gradient(circle at 85% 90%,color-mix(in srgb,var(--accent2) 30%,transparent),transparent 60%)}
+.cover svg.i{width:52px;height:52px;stroke-width:1.2}
+.p-body{display:flex;flex-direction:column;gap:14px;flex:1;padding:26px}
+.p-body h4{font:600 .75rem var(--mono);color:var(--accent);margin-bottom:3px}
+.p-body .row{margin-top:auto;padding-top:6px}
+.p-body .btn{padding:9px 15px;font-size:.84rem}
+.feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.feature .cover{height:auto;border-bottom:0;border-right:1px solid var(--line)}
+/* ========== EMPTY STATE ========== */
+.empty{text-align:center;padding:56px 24px;border-style:dashed}
+.empty .ico{margin-inline:auto}
+.empty p{max-width:500px;margin:0 auto}
+/* ========== PIPELINE (learning journey) ========== */
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;counter-reset:s}
+.stage{padding:22px}
+.stage .ico{width:40px;height:40px}
+.stage ul{margin-top:12px}
+/* ========== CONTACT & FOOTER ========== */
+.cta{text-align:center;padding:64px 24px;background:radial-gradient(ellipse at top,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),var(--card)}
+.cta p{max-width:560px;margin:0 auto 28px}
+.cta .row{justify-content:center}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+/* ========== FLOATING UI ========== */
+#top{position:fixed;right:20px;bottom:20px;z-index:40;opacity:0;visibility:hidden;transition:.3s}
+#top.show{opacity:1;visibility:visible}
+#toast{position:fixed;left:50%;bottom:24px;z-index:60;width:max-content;max-width:calc(100% - 32px);transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--text);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:.87rem;transition:.3s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+/* Scroll reveal (only active when JavaScript runs) */
+.js .reveal{opacity:0;translate:0 28px;transition:opacity .7s,translate .7s,transform .3s,border-color .3s,box-shadow .3s}
+.js .reveal.in{opacity:1;translate:0 0}
+/* ========== RESPONSIVE ========== */
+@media(max-width:1080px){
+  #menuBtn{display:grid}
+  .links{position:absolute;top:68px;left:0;right:0;flex-direction:column;padding:14px 20px 22px;background:var(--bg);border-bottom:1px solid var(--line);max-height:calc(100vh - 68px);overflow-y:auto;display:none}
+  .links.open{display:flex}
+  .links a{font-size:1rem;padding:12px}
+  .pipe{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:860px){
+  section{padding:76px 0}
+  .hero{padding-top:112px}
+  .hero-grid,.about,.grid2,.grid3,.feature{grid-template-columns:minmax(0,1fr)}
+  .photo-wrap{width:min(300px,82%)}
+  .feature .cover{height:150px;border-right:0;border-bottom:1px solid var(--line)}
+  .pipe{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+  .pipe{grid-template-columns:minmax(0,1fr)}
+  .card{padding:22px}
+  .project{padding:0}
+  .edu{flex-direction:column}
+  .hero .btn{width:100%}
+  .f1{left:-10px}.f2{right:-10px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;translate:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ========== ICON LIBRARY (inline SVG) ========== -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path d="M9 19c-4.5 1.4-4.5-2.2-6-2.7M15 21v-3.500c0-1 .1-1.400-.500-2 2.800-.3 5.500-1.400 5.500-6a4.600 4.600 0 0 0-1.300-3.200 4.200 4.200 0 0 0-.1-3.200s-1.100-.3-3.500 1.300a12 12 0 0 0-6.200 0C6.500 2.800 5.400 3.100 5.400 3.100a4.200 4.200 0 0 0-.1 3.200A4.600 4.600 0 0 0 4 9.500c0 4.600 2.700 5.700 5.500 6-.6.6-.6 1.200-.5 2V21"/></symbol>
+  <symbol id="linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7.500v.01M12 17v-6M12 13.500c0-3.300 5-3.300 5 0V17"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="cloud" viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 .8-9.900A6 6 0 0 1 19.500 10 4 4 0 0 1 18 18z"/></symbol>
+  <symbol id="loop" viewBox="0 0 24 24"><path d="M12 12c-2 2.700-3.500 4-5.500 4a4 4 0 0 1 0-8c2 0 3.500 1.300 5.500 4s3.500 4 5.500 4a4 4 0 0 0 0-8c-2 0-3.500 1.300-5.500 4z"/></symbol>
+  <symbol id="server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.500h.01M7 16.500h.01"/></symbol>
+  <symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.700 3.600 3 8 3s8-1.300 8-3V5M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3"/></symbol>
+  <symbol id="screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M4 4v16h16M8 15l3-4 3 2 5-6"/></symbol>
+  <symbol id="term" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></symbol>
+  <symbol id="tool" viewBox="0 0 24 24"><path d="M14.500 6.500a4 4 0 0 0 5 5L11 20a2.100 2.100 0 0 1-3-3l8.500-8.500M14.500 6.500A4 4 0 0 1 19 4l-2.500 2.500 1 2"/></symbol>
+  <symbol id="cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6"/></symbol>
+  <symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M9 14l-1.500 7 4.500-2.500 4.500 2.500L15 14"/></symbol>
+  <symbol id="brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 13h18"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ========== NAVIGATION ========== -->
+<header>
+  <nav class="wrap" aria-label="Main navigation">
+    <a href="#home" class="logo" aria-label="Home"><b>&gt;_</b><span>portfolio</span></a>
+    <ul class="links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certifications">Certificates</a></li>
+      <li><a href="#journey">Journey</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="tools">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to light mode"><svg class="i"><use href="#sun"/></svg></button>
+      <button class="icon-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><svg class="i"><use href="#menu"/></svg></button>
+    </div>
+  </nav>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main id="main">
+
+<!-- ========== HERO ========== -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="status"><i></i>Cloud Application Developer Intern · In progress</p>
+      <p class="name" data-name hidden></p>
+      <h1>Learning to build and ship for the <em>cloud.</em></h1>
+      <p class="role" data-bind="title">Aspiring Cloud Engineer · DevOps Enthusiast</p>
+      <p class="lead">I'm a Computer Science Engineering student learning how applications are built, deployed and monitored, through hands-on practicals and team projects.</p>
+      <div class="row">
+        <a class="btn primary" href="#projects">View Projects <svg class="i"><use href="#arrow"/></svg></a>
+        <a class="btn" href="#" data-link="resume"><svg class="i"><use href="#download"/></svg>Download Resume</a>
+      </div>
+      <div class="row socials">
+        <a class="icon-btn" href="#" data-link="github" aria-label="GitHub"><svg class="i"><use href="#github"/></svg></a>
+        <a class="icon-btn" href="#" data-link="linkedin" aria-label="LinkedIn"><svg class="i"><use href="#linkedin"/></svg></a>
+        <a class="icon-btn" href="#" data-link="email" aria-label="Email"><svg class="i"><use href="#mail"/></svg></a>
+      </div>
+    </div>
+    <div class="photo-wrap">
+      <div class="photo">
+        <div class="photo-in">
+          <div class="avatar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7"/></svg>
+            <span class="ph">[Your photo here]</span>
+          </div>
+          <img id="photo"  src="Blazer.jpg" alt="Profile photo" >
+        </div>
+      </div>
+      <div class="float f1" aria-hidden="true"><svg class="i"><use href="#cloud"/></svg>AWS</div>
+      <div class="float f2" aria-hidden="true"><svg class="i"><use href="#loop"/></svg>CI/CD</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ABOUT ========== -->
+<section class="alt" id="about">
+  <div class="wrap">
+    <p class="kicker">// about me</p>
+    <h2>Curious about what happens after "it works on my machine"</h2>
+    <div class="about">
+      <div class="reveal">
+        <p>I'm pursuing a Bachelor of Engineering in Computer Science and Engineering. My interests sit where software development meets cloud infrastructure and DevOps.</p>
+        <p>I enjoy understanding the whole path of an application: designing the interface, writing the API, storing data, packaging it in a container and watching how it behaves once it runs.</p>
+        <p>I'm currently strengthening these skills through a Cloud Application Developer internship, with a focus on practical implementation and troubleshooting.</p>
+      </div>
+      <div>
+        <div class="card interest reveal"><span class="ico"><svg class="i"><use href="#cloud"/></svg></span><div><h3>Cloud Computing</h3><p>Service models, AWS building blocks and deployment.</p></div></div>
+        <div class="card interest reveal"><span class="ico"><svg class="i"><use href="#code"/></svg></span><div><h3>Software Development</h3><p>Responsive frontends and REST APIs.</p></div></div>
+        <div class="card interest reveal"><span class="ico"><svg class="i"><use href="#loop"/></svg></span><div><h3>DevOps</h3><p>Version control, automation, containers and monitoring.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== EDUCATION ========== -->
+<section id="education">
+  <div class="wrap">
+    <p class="kicker">// education</p>
+    <h2>Academic background</h2>
+    <p class="sub">The foundation behind the practical work.</p>
+    <article class="card edu reveal">
+      <span class="ico"><svg class="i"><use href="#cap"/></svg></span>
+      <div style="flex:1;min-width:0">
+        <h3>Bachelor of Engineering – Computer Science and Engineering</h3>
+        <p class="ph" data-bind="college">[Your College Name]</p>
+        <div class="facts">
+          <div><small>Year / Semester</small><span class="ph" data-bind="year">[Your Year / Semester]</span></div>
+          <div><small>Location</small><span class="ph" data-bind="location">[City, State]</span></div>
+          <div id="cgpaBox" hidden><small>CGPA / Percentage</small><span data-bind="cgpa"></span></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ========== EXPERIENCE ========== -->
+<section class="alt" id="experience">
+  <div class="wrap">
+    <p class="kicker">// experience</p>
+    <h2>Internship experience</h2>
+    <p class="sub">Industry-oriented training in cloud computing, application development and DevOps engineering.</p>
+    <article class="card reveal">
+      <div class="xp-head">
+        <div>
+          <h3>Cloud Application Developer Internship</h3>
+          <p>MIDC Skill Development Centre (SDC), Pune<br>Eduspark International Pvt. Ltd.</p>
+        </div>
+        <div><span class="badge">December 2026 – January 2027 · Ongoing</span></div>
+      </div>
+      <ul class="checks">
+        <li>Learning through instructor-led demonstrations and hands-on practicals.</li>
+        <li>Implementing cloud, development and DevOps concepts in exercises.</li>
+        <li>Practising troubleshooting on Linux, application and tooling tasks.</li>
+        <li>Taking part in team-based project development.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- ========== SKILLS ========== -->
+<section id="skills">
+  <div class="wrap">
+    <p class="kicker">// technical skills</p>
+    <h2>My toolkit</h2>
+    <p class="sub">Technologies I have studied or am practising. No made-up percentages.</p>
+    <div class="grid3">
+      <article class="card reveal"><span class="ico"><svg class="i"><use href="#code"/></svg></span><h3>Programming</h3><ul class="tags"><li>JavaScript</li><li class="ph">[Add languages]</li></ul></article>
+      <article class="card reveal"><span class="ico"><svg class="i"><use href="#screen"/></svg></span><h3>Frontend</h3><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></article>
+      <article class="card reveal"><span class="ico"><svg class="i"><use href="#server"/></svg></span><h3>Backend</h3><ul class="tags"><li>Node.js</li><li>Express.js</li><li>REST APIs</li></ul></article>
+      <article class="card reveal"><span class="ico"><svg class="i"><use href="#db"/></svg></span><h3>Database</h3><ul class="tags"><li>MySQL</li></ul></article>
+      <article class="card reveal"><span class="ico"><svg class="i"><use href="#cloud"/></svg></span><h3>Cloud</h3><ul class="tags"><li>AWS EC2</li><li>S3</li><li>IAM</li><li>VPC</li><li>RDS</li></ul></article>
+      <article class="card reveal"><span class="ico"><svg class="i"><use href="#loop"/></svg></span><h3>DevOps</h3><ul class="tags"><li>Git</li><li>GitHub</li><li>Docker</li><li>Jenkins</li><li>Terraform</li><li>Ansible</li><li>Kubernetes</li></ul></article>
+      <article class="card reveal"><span class="ico"><svg class="i"><use href="#chart"/></svg></span><h3>Monitoring</h3><ul class="tags"><li>CloudWatch</li><li>Prometheus</li><li>Grafana</li></ul></article>
+      <article class="card reveal"><span class="ico"><svg class="i"><use href="#term"/></svg></span><h3>Operating Systems</h3><ul class="tags"><li>Linux</li><li>Windows</li></ul></article>
+      <article class="card reveal"><span class="ico"><svg class="i"><use href="#tool"/></svg></span><h3>Other Tools</h3><ul class="tags"><li>VS Code</li><li>Postman</li><li>SonarQube</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROJECTS ========== -->
+<section class="alt" id="projects">
+  <div class="wrap">
+    <p class="kicker">// projects</p>
+    <h2>What I'm building</h2>
+    <p class="sub">Each project states the problem, the stack and my own part in it.</p>
+    <div class="grid2">
+
+      <!-- Capstone -->
+      <article class="card project feature reveal">
+        <div class="cover"><svg class="i"><use href="#brief"/></svg></div>
+        <div class="p-body">
+          <div><span class="badge">Internship Capstone · In development</span></div>
+          <h3>InternTrack Cloud</h3>
+          <p>Cloud-Based Internship and Placement Management System: a web platform designed to simplify opportunity management, student applications and placement coordination.</p>
+          <div><h4>PROBLEM IT ADDRESSES</h4><p>Keeping internship listings, applications and their status organised in one place.</p></div>
+          <div><h4>PLANNED FEATURES</h4>
+            <ul class="checks">
+              <li>Student registration, login and profile management</li>
+              <li>Internship listings and applications</li>
+              <li>Application status tracking</li>
+              <li>Resume and document uploads</li>
+              <li>Admin dashboard for opportunities and applications</li>
+            </ul>
+          </div>
+          <div><h4>MY CONTRIBUTION</h4><p class="ph">[Describe what you personally built]</p></div>
+          <div><h4>PROPOSED STACK</h4>
+            <ul class="tags"><li>HTML/CSS/JS or React</li><li>Node.js</li><li>Express.js</li><li>MySQL</li><li>JWT</li><li>bcrypt</li><li>AWS EC2/RDS/S3</li><li>Docker</li><li>Jenkins</li><li>Terraform</li><li>CloudWatch</li><li>Prometheus</li><li>Grafana</li></ul>
+          </div>
+          <div class="row">
+            <a class="btn" href="#" data-link="p3git"><svg class="i"><use href="#github"/></svg>GitHub</a>
+            <a class="btn" href="#" data-link="p3live"><svg class="i"><use href="#ext"/></svg>Live Demo</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 1 -->
+      <article class="card project reveal">
+        <div class="cover"><svg class="i"><use href="#code"/></svg></div>
+        <div class="p-body">
+          <h3 class="ph">[Project 1 Name]</h3>
+          <p class="ph">[Short description of your project]</p>
+          <div><h4>PROBLEM IT ADDRESSES</h4><p class="ph">[What problem does it solve?]</p></div>
+          <div><h4>MY CONTRIBUTION</h4><p class="ph">[What did you develop?]</p></div>
+          <ul class="tags"><li class="ph">[Tech 1]</li><li class="ph">[Tech 2]</li></ul>
+          <div class="row">
+            <a class="btn" href="#" data-link="p1git"><svg class="i"><use href="#github"/></svg>GitHub</a>
+            <a class="btn" href="#" data-link="p1live"><svg class="i"><use href="#ext"/></svg>Live Demo</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="card project reveal">
+        <div class="cover"><svg class="i"><use href="#server"/></svg></div>
+        <div class="p-body">
+          <h3 class="ph">[Project 2 Name]</h3>
+          <p class="ph">[Short description of your project]</p>
+          <div><h4>PROBLEM IT ADDRESSES</h4><p class="ph">[What problem does it solve?]</p></div>
+          <div><h4>MY CONTRIBUTION</h4><p class="ph">[What did you develop?]</p></div>
+          <ul class="tags"><li class="ph">[Tech 1]</li><li class="ph">[Tech 2]</li></ul>
+          <div class="row">
+            <a class="btn" href="#" data-link="p2git"><svg class="i"><use href="#github"/></svg>GitHub</a>
+            <a class="btn" href="#" data-link="p2live"><svg class="i"><use href="#ext"/></svg>Live Demo</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CERTIFICATIONS ========== -->
+<section id="certifications">
+  <div class="wrap">
+    <p class="kicker">// certifications &amp; achievements</p>
+    <h2>Milestones</h2>
+    <p class="sub">Verified certificates and achievements.</p>
+    <!-- To add one, replace this card with your own cards -->
+    <div class="card empty reveal">
+      <span class="ico"><svg class="i"><use href="#award"/></svg></span>
+      <h3>Certificates will appear here</h3>
+      <p>I'm focused on hands-on learning right now. New certifications and achievements will be added as I earn them.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== LEARNING JOURNEY ========== -->
+<section class="alt" id="journey">
+  <div class="wrap">
+    <p class="kicker">// internship learning journey</p>
+    <h2>From first commit to monitoring</h2>
+    <p class="sub">The internship topics, arranged along the software delivery pipeline.</p>
+    <ol class="pipe" style="list-style:none">
+      <li class="card stage reveal"><span class="ico"><svg class="i"><use href="#term"/></svg></span><h3>Foundations</h3><p>Cloud models (IaaS, PaaS, SaaS), Linux administration and Git.</p><ul class="tags"><li>Linux</li><li>Git</li><li>GitHub</li></ul></li>
+      <li class="card stage reveal"><span class="ico"><svg class="i"><use href="#code"/></svg></span><h3>Build</h3><p>Responsive pages, REST APIs and relational databases.</p><ul class="tags"><li>JavaScript</li><li>Node.js</li><li>MySQL</li></ul></li>
+      <li class="card stage reveal"><span class="ico"><svg class="i"><use href="#loop"/></svg></span><h3>Ship</h3><p>Containers, CI/CD fundamentals and code-quality analysis.</p><ul class="tags"><li>Docker</li><li>Jenkins</li><li>SonarQube</li></ul></li>
+      <li class="card stage reveal"><span class="ico"><svg class="i"><use href="#cloud"/></svg></span><h3>Provision</h3><p>AWS services, Infrastructure as Code and configuration.</p><ul class="tags"><li>AWS</li><li>Terraform</li><li>Ansible</li></ul></li>
+      <li class="card stage reveal"><span class="ico"><svg class="i"><use href="#chart"/></svg></span><h3>Operate</h3><p>Orchestration fundamentals, monitoring and visualisation.</p><ul class="tags"><li>Kubernetes</li><li>Prometheus</li><li>Grafana</li></ul></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section id="contact">
+  <div class="wrap">
+    <div class="card cta reveal">
+      <p class="kicker">// contact me</p>
+      <h2>Let's build something together</h2>
+      <p>I'm interested in opportunities to learn and contribute in cloud, development and DevOps. Feel free to reach out.</p>
+      <div class="row">
+        <a class="btn primary" href="#" data-link="email"><svg class="i"><use href="#mail"/></svg>Email Me</a>
+        <a class="btn" href="#" data-link="linkedin"><svg class="i"><use href="#linkedin"/></svg>LinkedIn</a>
+        <a class="btn" href="#" data-link="github"><svg class="i"><use href="#github"/></svg>GitHub</a>
+        <a class="btn" href="#" data-link="coding"><svg class="i"><use href="#code"/></svg>LeetCode / HackerRank</a>
+      </div>
+      <p style="margin:24px auto 0"><span class="ph" data-bind="email">[your.email@example.com]</span><span data-bind="phone"></span></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="wrap">
+    <p>© <span id="year">2026</span> <span id="owner">Developer Portfolio</span>. All rights reserved.</p>
+    <div class="row">
+      <a class="icon-btn" href="#" data-link="github" aria-label="GitHub"><svg class="i"><use href="#github"/></svg></a>
+      <a class="icon-btn" href="#" data-link="linkedin" aria-label="LinkedIn"><svg class="i"><use href="#linkedin"/></svg></a>
+      <a class="icon-btn" href="#" data-link="email" aria-label="Email"><svg class="i"><use href="#mail"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<button class="icon-btn" id="top" type="button" aria-label="Back to top"><svg class="i"><use href="#up"/></svg></button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================
+   EDIT YOUR DETAILS HERE. Leave a value "" if you don't
+   have it yet. Project text is edited in the HTML above
+   (search for "[").
+   ===================================================== */
+const CONFIG = {
+  name: "",        // optional: stays hidden while empty
+  title: "",       // e.g. "Aspiring Cloud Engineer | DevOps Enthusiast"
+  college: "",
+  year: "",        // e.g. "Third Year, Semester 6"
+  location: "",    // e.g. "Pune, Maharashtra"
+  cgpa: "",        // shown only if filled
+  email: "",
+  phone: "",       // optional
+  photo: "",       // e.g. "photo.jpg" (same folder as index.html)
+  resume: "",      // e.g. "resume.pdf" or a full link
+  github: "",      // full URL starting with https://
+  linkedin: "",
+  coding: "",      // LeetCode or HackerRank URL
+  p1git: "", p1live: "",
+  p2git: "", p2live: "",
+  p3git: "", p3live: ""
+};
+
+(function () {
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+  const root = document.documentElement;
+
+  /* ---------- Fill in personal details ---------- */
+  $$("[data-bind]").forEach(el => {
+    const key = el.dataset.bind, value = CONFIG[key];
+    if (!value) return;
+    el.textContent = key === "phone" ? " · " + value : value;
+    el.classList.remove("ph");
+  });
+  if (CONFIG.cgpa) $("#cgpaBox").hidden = false;
+  if (CONFIG.name) {
+    $("[data-name]").textContent = "Hi, I'm " + CONFIG.name;
+    $("[data-name]").hidden = false;
+    $("#owner").textContent = CONFIG.name;
+    document.title = CONFIG.name + " | Developer Portfolio";
+  }
+  if (CONFIG.photo) {
+    const img = $("#photo");
+    img.onload = () => { img.hidden = false; };
+    img.src = CONFIG.photo; // placeholder remains if the file is missing
+    if (CONFIG.name) img.alt = "Photo of " + CONFIG.name;
+  }
+
+  /* ---------- Toast message ---------- */
+  let timer;
+  function toast(msg) {
+    const t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(timer);
+    timer = setTimeout(() => t.classList.remove("show"), 3200);
+  }
+
+  /* ---------- Links: real when configured, helpful hint when not ---------- */
+  $$("[data-link]").forEach(a => {
+    const key = a.dataset.link, value = CONFIG[key];
+    if (!value) {
+      a.addEventListener("click", e => {
+        e.preventDefault();
+        toast('Link not added yet. Set "' + key + '" in CONFIG.');
+      });
+      return;
+    }
+    if (key === "email") a.href = "mailto:" + value + "?subject=" + encodeURIComponent("Opportunity from your portfolio");
+    else if (key === "resume") { a.href = value; a.setAttribute("download", ""); }
+    else { a.href = value; a.target = "_blank"; a.rel = "noopener noreferrer"; }
+  });
+
+  /* ---------- Dark / light mode ---------- */
+  const themeBtn = $("#themeBtn");
+  function setTheme(mode) {
+    root.dataset.theme = mode;
+    themeBtn.setAttribute("aria-label", "Switch to " + (mode === "dark" ? "light" : "dark") + " mode");
+    $('meta[name="theme-color"]').content = mode === "dark" ? "#080b12" : "#f7f8fb";
+  }
+  let saved = null;
+  try { saved = localStorage.getItem("theme"); } catch (e) {}
+  if (saved === "light" || saved === "dark") setTheme(saved);
+  themeBtn.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+
+  /* ---------- Mobile menu ---------- */
+  const menuBtn = $("#menuBtn"), navLinks = $("#navLinks");
+  function setMenu(open) {
+    navLinks.classList.toggle("open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    menuBtn.querySelector("use").setAttribute("href", open ? "#x" : "#menu");
+  }
+  menuBtn.addEventListener("click", () => setMenu(!navLinks.classList.contains("open")));
+  navLinks.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && navLinks.classList.contains("open")) { setMenu(false); menuBtn.focus(); }
+  });
+  document.addEventListener("click", e => { if (!e.target.closest("header")) setMenu(false); });
+
+  /* ---------- Scroll: progress bar, active link, back-to-top ---------- */
+  const sections = $$("main section");
+  function onScroll() {
+    const max = root.scrollHeight - window.innerHeight;
+    $("#progress").style.width = (max > 0 ? Math.min(100, window.scrollY / max * 100) : 0) + "%";
+    $("#top").classList.toggle("show", window.scrollY > 600);
+    let current = "home";
+    sections.forEach(s => { if (s.getBoundingClientRect().top <= window.innerHeight * 0.35) current = s.id; });
+    if (max > 0 && window.scrollY >= max - 2) current = "contact";
+    $$(".links a").forEach(a => {
+      const on = a.getAttribute("href") === "#" + current;
+      a.classList.toggle("active", on);
+      if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+  $("#top").addEventListener("click", () => window.scrollTo({ top: 0 }));
+
+  /* ---------- Scroll reveal ---------- */
+  if ("IntersectionObserver" in window) {
+    root.classList.add("js");
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    }), { threshold: 0.08 });
+    $$(".reveal").forEach(el => io.observe(el));
+  }
+
+  $("#year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
